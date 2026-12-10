@@ -9,5 +9,20 @@ const btns = document.querySelectorAll(".show-modal");
 // print(btns);
 
 for (let i = 0; i < btns.length; i++) {
-  console.log(btns[i].textContent);
+  //   console.log(btns[i].textContent);
+  btns[i].addEventListener("click", remove_hidden);
 }
+
+close.addEventListener("click", add_hidden);
+
+overlay.addEventListener("click", add_hidden);
+
+function add_hidden() {
+  modal.classList.add("hidden");
+  overlay.classList.add("hidden");
+}
+
+const remove_hidden = function () {
+  modal.classList.remove("hidden");
+  overlay.classList.remove("hidden");
+};
