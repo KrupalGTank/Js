@@ -8,6 +8,11 @@ const btns = document.querySelectorAll(".show-modal");
 // console.log(btns[1]);
 // print(btns);
 
+const remove_hidden = function () {
+  modal.classList.remove("hidden");
+  overlay.classList.remove("hidden");
+};
+
 for (let i = 0; i < btns.length; i++) {
   //   console.log(btns[i].textContent);
   btns[i].addEventListener("click", remove_hidden);
@@ -22,7 +27,10 @@ function add_hidden() {
   overlay.classList.add("hidden");
 }
 
-const remove_hidden = function () {
-  modal.classList.remove("hidden");
-  overlay.classList.remove("hidden");
-};
+document.addEventListener("keydown", function (event) {
+  console.log("key pressed");
+  if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+    console.log("key pressed to close modal.");
+    add_hidden();
+  }
+});
