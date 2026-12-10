@@ -29,7 +29,7 @@ document.querySelector(".check").addEventListener("click", function () {
     displayMessage("Enter the value first\n and then submit😡");
   } else if (v === number) {
     //win
-    displayMessage("well played.\You Win👑😉");
+    displayMessage("well played.\nYou Win👑😉");
     document.querySelector(".number").textContent = number;
     if (highscore < score) {
       highscore = score;
