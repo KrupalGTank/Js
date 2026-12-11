@@ -12,10 +12,6 @@ const newbtn = document.querySelector(".btn--new");
 const holdbtn = document.querySelector(".btn--hold");
 const rollbtn = document.querySelector(".btn--roll");
 
-score0el.textContent = 0;
-score1el.textContent = 0;
-dice.classList.add("hidden");
-
 const scores = [0, 0];
 let currentScore = 0;
 let activePlayer = 0;
@@ -45,11 +41,15 @@ const resetGame = function () {
   activePlayer = 0;
   player0.classList.add("player--active");
 
+  dice.classList.add("hidden");
+
   score0el.textContent = 0;
   score1el.textContent = 0;
   current0.textContent = 0;
   current1.textContent = 0;
 };
+
+resetGame();
 
 rollbtn.addEventListener("click", function () {
   if (play) {
@@ -81,6 +81,7 @@ holdbtn.addEventListener("click", function () {
       scores[activePlayer];
 
     if (scores[activePlayer] >= 10) {
+      dice.classList.add("hidden");
       document
         .querySelector(`.player--${activePlayer}`)
         .classList.add("player--winner");
