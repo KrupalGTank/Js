@@ -1,4 +1,7 @@
 "use strict";
+const player0 = document.querySelector(".player--0");
+const player1 = document.querySelector(".player--1");
+
 const score0el = document.querySelector("#score--0");
 const score1el = document.getElementById("score--1");
 const dice = document.querySelector(".dice");
@@ -13,7 +16,9 @@ score0el.textContent = 0;
 score1el.textContent = 0;
 dice.classList.add("hidden");
 
+const scores = [0, 0];
 let currentScore = 0;
+let activePlayer = 0;
 
 rollbtn.addEventListener("click", function () {
   //generate random dice roll
@@ -28,8 +33,16 @@ rollbtn.addEventListener("click", function () {
   if (d !== 1) {
     //add dice number to current score
     currentScore += d;
-    current0.textContent = currentScore;
+    document.getElementById(`current--${activePlayer}`).textContent =
+      currentScore;
   } else {
     //switch user
+    currentScore = 0;
+    document.getElementById(`current--${activePlayer}`).textContent = 0;
+
+    activePlayer = 1 - activePlayer;
+
+    player0.classList.toggle("player--active");
+    player1.classList.toggle("player--active");
   }
 });
