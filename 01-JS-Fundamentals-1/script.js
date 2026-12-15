@@ -234,3 +234,41 @@
 //   console.log(num);
 // }
 // var num = 10;
+"use strict";
+// console.log(this);
+
+// const calage = function (birth) {
+//   console.log(2026 - birth);
+//   console.log(this);
+// };
+
+// calage(2006);
+
+// const calageArrow = (birth) => {
+//   console.log(2026 - birth);
+//   console.log(this);
+// };
+
+// calageArrow(2006);
+
+const kgt = {
+  name: "kgt",
+  year: 2006,
+  show: function () {
+    console.log(this);
+    // console.log(2026 - this.year);
+  },
+};
+
+const gst = {
+  name: "gst",
+  year: 2003,
+};
+
+gst.show = kgt.show;
+kgt.show();
+
+gst.show();
+
+const fun = kgt.show;
+fun();
