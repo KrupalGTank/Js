@@ -167,36 +167,70 @@
 // const drink = age >= 18 ? "soda" : "water";
 // console.log(drink);
 
-function first(birth) {
-  const age = 2026 - birth;
-  //   console.log(name);
-  function printage() {
-    const name = "KGT"; //create new variable.
-    let op = `${name}, You are ${age}, born in ${birth}`;
+// function first(birth) {
+//   const age = 2026 - birth;
+//   //   console.log(name);
+//   function printage() {
+//     const name = "KGT"; //create new variable.
+//     let op = `${name}, You are ${age}, born in ${birth}`;
 
-    console.log(op);
+//     console.log(op);
 
-    if (birth >= 2000 && birth <= 2010) {
-      const str = `you are Gen Z, ${name}`;
-      console.log(str);
-      var genz = true;
-      op = "New Output"; //reassigning variable.
-    }
-    // console.log(str); --> create reference error. as str is decalred as const and inside block. so it has block scope.
-    console.log(genz);
-    console.log(op);
-    function add(a, b) {
-      console.log(genz);
-      return a + b;
-    }
-    add(1, 2);
-  }
-  printage();
-  console.log(name);
-  //   add(1, 2);
-  //   console.log(genz); -->although it is declared using var keyword, it has no block scope, butt it has closest function scope. so it is not accessible from outside the closest function.
-  return age;
-}
+//     if (birth >= 2000 && birth <= 2010) {
+//       const str = `you are Gen Z, ${name}`;
+//       console.log(str);
+//       var genz = true;
+//       op = "New Output"; //reassigning variable.
+//     }
+//     // console.log(str); --> create reference error. as str is decalred as const and inside block. so it has block scope.
+//     console.log(genz);
+//     console.log(op);
+//     function add(a, b) {
+//       console.log(genz);
+//       return a + b;
+//     }
+//     add(1, 2);
+//   }
+//   printage();
+//   console.log(name);
+//   //   add(1, 2);
+//   //   console.log(genz); -->although it is declared using var keyword, it has no block scope, butt it has closest function scope. so it is not accessible from outside the closest function.
+//   return age;
+// }
 
-const name = "krupal";
-console.log(first(2006));
+// const name = "krupal";
+// console.log(first(2006));
+
+// console.log(val1);
+// // console.log(val2);
+// // console.log(val3);
+
+// var val1 = "hello";
+// // let val2 = "hi";
+// // const val3 = "hoisting";
+
+// console.log(fun1(1, 2));
+// // console.log(fun2(1, 2));
+// // console.log(fun3(1, 2));
+// console.log(fun2);
+// console.log(fun3);
+
+// //function definition
+// function fun1(a, b) {
+//   return a + b;
+// }
+
+// //function expression
+// var fun2 = function (a, b) {
+//   return a + b;
+// };
+
+// //arrow function
+// var fun3 = (a, b) => {
+//   return a + b;
+// };
+
+// if (!num) {
+//   console.log(num);
+// }
+// var num = 10;
