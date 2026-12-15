@@ -161,8 +161,42 @@
 //     console.log("no day");
 // }
 
-const age = 18;
-age >= 18 ? console.log(">=18") : console.log("<18");
+// const age = 18;
+// age >= 18 ? console.log(">=18") : console.log("<18");
 
-const drink = age >= 18 ? "soda" : "water";
-console.log(drink);
+// const drink = age >= 18 ? "soda" : "water";
+// console.log(drink);
+
+function first(birth) {
+  const age = 2026 - birth;
+  //   console.log(name);
+  function printage() {
+    const name = "KGT"; //create new variable.
+    let op = `${name}, You are ${age}, born in ${birth}`;
+
+    console.log(op);
+
+    if (birth >= 2000 && birth <= 2010) {
+      const str = `you are Gen Z, ${name}`;
+      console.log(str);
+      var genz = true;
+      op = "New Output"; //reassigning variable.
+    }
+    // console.log(str); --> create reference error. as str is decalred as const and inside block. so it has block scope.
+    console.log(genz);
+    console.log(op);
+    function add(a, b) {
+      console.log(genz);
+      return a + b;
+    }
+    add(1, 2);
+  }
+  printage();
+  console.log(name);
+  //   add(1, 2);
+  //   console.log(genz); -->although it is declared using var keyword, it has no block scope, butt it has closest function scope. so it is not accessible from outside the closest function.
+  return age;
+}
+
+const name = "krupal";
+console.log(first(2006));
