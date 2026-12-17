@@ -1,3 +1,4 @@
+"use strict";
 // let js = "kgt";
 // if (js === "kgt") alert("KGT");
 
@@ -234,7 +235,6 @@
 //   console.log(num);
 // }
 // var num = 10;
-"use strict";
 // console.log(this);
 
 // const calage = function (birth) {
@@ -251,24 +251,59 @@
 
 // calageArrow(2006);
 
-const kgt = {
-  name: "kgt",
-  year: 2006,
-  show: function () {
-    console.log(this);
-    // console.log(2026 - this.year);
-  },
+// const kgt = {
+//   firstname: "kgt",
+//   year: 2006,
+//   calage: function () {
+//     console.log(this.year);
+//     const normalfun = () => {
+//       console.log(this);
+//     };
+//     normalfun();
+//   },
+// };
+// kgt.calage();
+
+// const gst = {
+//   name: "gst",
+//   year: 2003,
+// };
+
+// gst.show = kgt.show;
+// kgt.show();
+
+// gst.show();
+
+// const fun = kgt.show;
+// fun();
+
+// kgt.greet();
+
+// console.log(this);
+// const arrow = () => {
+//   console.log(this);
+// };
+// arrow();
+
+// function hello() {
+//   greet();
+//   let first = "kgt";
+//   function greet() {
+//     console.log(first);
+//   }
+//   console.log(first);
+// }
+// hello();
+
+const addexpr = function (a, b) {
+  console.log(arguments);
+  console.log(a + b);
 };
 
-const gst = {
-  name: "gst",
-  year: 2003,
+const addarrow = (a, b) => {
+  console.log(arguments);
+  console.log(a + b);
 };
 
-gst.show = kgt.show;
-kgt.show();
-
-gst.show();
-
-const fun = kgt.show;
-fun();
+addexpr(1, 2, 3, 4);
+// addarrow(1, 2);
