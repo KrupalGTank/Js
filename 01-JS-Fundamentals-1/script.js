@@ -295,15 +295,40 @@
 // }
 // hello();
 
-const addexpr = function (a, b) {
-  console.log(arguments);
-  console.log(a + b);
-};
+// const addexpr = function (a, b) {
+//   console.log(arguments);
+//   console.log(a + b);
+// };
 
-const addarrow = (a, b) => {
-  console.log(arguments);
-  console.log(a + b);
-};
+// const addarrow = (a, b) => {
+//   console.log(arguments);
+//   console.log(a + b);
+// };
 
-addexpr(1, 2, 3, 4);
+// addexpr(1, 2, 3, 4);
 // addarrow(1, 2);
+
+let kgt = {
+  first: "kgt",
+  last: "tank",
+  city: "surat",
+  family: ["viral", "shivam", "adhya"],
+};
+
+// let gst = kgt;
+// gst.city = "ahmedabad";
+// console.log(kgt);
+
+//shallow copy
+let gst = { ...kgt };
+gst.city = "ahmedabad";
+// console.log(kgt);
+// console.log(gst);
+
+gst.family.push("krishna");
+console.log(kgt, gst);
+
+//deep copy
+let gst2 = structuredClone(kgt);
+gst2.family.push("gopal");
+console.log(kgt, gst2);
