@@ -162,3 +162,71 @@ let {
 // };
 // rest.owner = rest.owner && "ANonymous";
 // console.log(rest);
+
+const game = {
+  team1: "Bayern Munich",
+  team2: "Borrussia Dortmund",
+  players: [
+    [
+      "Neuer",
+      "Pavard",
+      "Martinez",
+      "Alaba",
+      "Davies",
+      "Kimmich",
+      "Goretzka",
+      "Coman",
+      "Muller",
+      "Gnarby",
+      "Lewandowski",
+    ],
+    [
+      "Burki",
+      "Schulz",
+      "Hummels",
+      "Akanji",
+      "Hakimi",
+      "Weigl",
+      "Witsel",
+      "Hazard",
+      "Brandt",
+      "Sancho",
+      "Gotze",
+    ],
+  ],
+  score: "4:0",
+  scored: ["Lewandowski", "Gnarby", "Lewandowski", "Hummels"],
+  date: "Nov 9th, 2037",
+  odds: {
+    team1: 1.33,
+    x: 3.25,
+    team2: 6.5,
+  },
+};
+
+// const { players: p } = game;
+// const [player1, player2] = p;
+// console.log(player1, player2);
+//or
+const [player1, player2] = game.players;
+console.log(player1, player2);
+
+const [gk, ...otherplayers] = player1;
+const allplayers = [...player1, ...player2];
+const player1final = [...player1, "p1", "p2", "p3"];
+
+const {
+  odds: { team1, x: draw, team2 },
+} = game;
+
+console.log(team1, draw, team2);
+
+const printGoal = function (...players) {
+  console.log(`${players.length} goals were scored.`);
+};
+
+printGoal("p1", "p2", "p3", "p4");
+printGoal(...game.scored);
+
+team1 < team2 && console.log("team1 is more likely to win");
+team1 > team2 && console.log("team2 is more likely to win");
