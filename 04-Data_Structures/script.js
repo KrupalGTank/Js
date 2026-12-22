@@ -241,3 +241,23 @@ const game = {
 // for (let [index, x] of m.entries()) {
 //   console.log(`at index ${index} : element ${x}`);
 // }
+
+//earlier we wrote objects like this :
+// let x = [1, 2, 3, 4];
+// let obj = {
+//   surname: "tank",
+//   x: x,
+//   fun: function () {
+//     //something
+//   },
+// };
+
+//but then object literals syntax is introduced, after which we can write objects like this :
+// let obj2 = {
+//   surname: "tank",
+//   x,
+//   fun() {
+//     //something
+//   },
+// };
+// console.log(obj, obj2);
