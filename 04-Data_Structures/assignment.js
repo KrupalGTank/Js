@@ -297,3 +297,14 @@ let spellword = function (n) {
   console.log(...n);
 };
 spellword("javascript");
+
+let [mainword, ...rest] = books[0].keywords;
+console.log(mainword, rest);
+
+let { publisher: bookpublisher, ...restofbook } = books[1];
+console.log(bookpublisher, restofbook);
+
+let printbooks = function (title, ...authors) {
+  console.log(title, authors);
+};
+printbooks("Algorithms", "Robert Sedgewick", "Kevin Wayne");
