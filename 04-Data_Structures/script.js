@@ -1,0 +1,98 @@
+// "use strict";
+// const arr = [1, 2, 3, 4, 5];
+// console.log(arr);
+// //destructuring array
+// const [x, y, z] = arr;
+// console.log(x, y, z);
+
+// //let say i want to take only 2nd and 4th element from the array, we can do it using restructuring of array.
+// const arr2 = ["hindi", "gujarati", "eglish", "french", "spanish"];
+// const [, second, , forth] = arr2;
+// console.log(second, forth);
+// // console.log(second, forth);
+// //swap 2 variables
+// let [primary, secondary] = arr;
+// // console.log(primary, secondary);
+// // [secondary, primary] = arr;
+// // console.log(primary, secondary);
+// //or
+// [secondary, primary] = [primary, secondary];
+// console.log(primary, secondary);
+
+const restaurant = {
+  name: "Classico Italiano",
+  location: "Via Angelo Tavanti 23, Firenze, Italy",
+  categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+  starterMenu: ["Focaccia", "Bruschetta", "Garlic Bread", "Caprese Salad"],
+  mainMenu: ["Pizza", "Pasta", "Risotto"],
+
+  order: function (starter, main) {
+    return [this.starterMenu[starter], this.mainMenu[main]];
+  },
+  hours: {
+    thu: {
+      open: 12,
+      close: 22,
+    },
+    fri: {
+      open: 11,
+      close: 23,
+    },
+    sat: {
+      open: 0,
+      close: 24,
+    },
+  },
+  delivery: function ({
+    time = "00:00",
+    address = "default",
+    food = "None",
+    Quantity = 0,
+  }) {
+    // console.log(obj);
+    // let { time, address, food, Quantity } = obj;
+    console.log(time, address, food, Quantity);
+  },
+
+  orderPasta: function (ing1, ing2, ing3) {
+    console.log(`pizza made from ${ing1}, ${ing2} and ${ing3}`);
+  },
+};
+
+// destructuring is helpful when we return multiple things from function
+// let [starter, main] = restaurant.order(1, 0);
+// console.log(starter, main);
+
+// let arr = [1, 2, [4, 6]];
+// let [e1, , e2] = arr;
+// console.log(e1, e2);
+// let [e3, , [e4]] = arr;
+// console.log(e3, e4);
+
+let { name, hours, categories } = restaurant;
+// console.log(categories);
+//if we want to give our own name to variables destructed from object.
+let { name: restaurant_name, hours: work_hours, categories: test } = restaurant;
+// console.log(test);
+
+//giving default values to variables while destructuring objects.
+const { menu = ["default menu"], starterMenu: starter = [] } = restaurant;
+// console.log(menu, starter);
+
+let {
+  fri: { open: o, close: c },
+} = work_hours;
+// console.log(o, c);
+restaurant.delivery({
+  food: "Pizza",
+  //   Quantity: 4,
+  Size: "Large",
+  Extra: "Cheez",
+  spicy: "Medium",
+  remark: "dont use oragano",
+  time: "10:30",
+  address: "sterling city",
+});
+
+let ingrediants = ["oragano", "catchup", "chilliflex"];
+restaurant.orderPasta(...ingrediants);
