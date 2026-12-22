@@ -147,3 +147,10 @@ let {
 
 // console.log("a" && "b" && 10);
 // console.log(null && NaN && "a" && "b" && 10);
+// let marks = null;
+// // console.log(marks);
+
+// let num = marks ?? 10;
+// console.log(num);
+//null and undefined are nullish values. everything except that will not be nullish.
+// ?? is nullish operator.
