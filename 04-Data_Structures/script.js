@@ -58,7 +58,8 @@ const restaurant = {
     console.log(`pizza made from ${ing1}, ${ing2} and ${ing3}`);
   },
 };
-
+// let obj = {};
+// restaurant.delivery(obj);
 // destructuring is helpful when we return multiple things from function
 // let [starter, main] = restaurant.order(1, 0);
 // console.log(starter, main);
@@ -83,16 +84,42 @@ let {
   fri: { open: o, close: c },
 } = work_hours;
 // console.log(o, c);
-restaurant.delivery({
-  food: "Pizza",
-  //   Quantity: 4,
-  Size: "Large",
-  Extra: "Cheez",
-  spicy: "Medium",
-  remark: "dont use oragano",
-  time: "10:30",
-  address: "sterling city",
-});
+// restaurant.delivery({
+//   food: "Pizza",
+//   //   Quantity: 4,
+//   Size: "Large",
+//   Extra: "Cheez",
+//   spicy: "Medium",
+//   remark: "dont use oragano",
+//   time: "10:30",
+//   address: "sterling city",
+// });
 
-let ingrediants = ["oragano", "catchup", "chilliflex"];
-restaurant.orderPasta(...ingrediants);
+// let ingrediants = ["oragano", "catchup", "chilliflex"];
+// // restaurant.orderPasta(...ingrediants);
+
+// let obj = {
+//   surname: "tank",
+//   age: 20,
+//   marks: [90, 99, 90],
+// };
+
+// let ob1 = obj;
+// console.log(ob1);
+
+// // ob1.surname = "TANK";
+// // console.log(obj);
+
+// ob1 = { ...obj };
+// ob1.surname = "TANK";
+
+// console.log(obj);
+// console.log(ob1);
+
+// ob1.marks[1] = 100;
+// console.log(obj);
+
+// ob1 = structuredClone(obj);
+// ob1.marks[0] = 100;
+// console.log(ob1);
+// console.log(obj);
