@@ -312,10 +312,15 @@ let [five, first, three = 0] = ratingStars;
 let hasExamplesInJava = ({ programmingLanguage: l = "Nothing" }) => {
   return l === "Java" || "No Data Available";
 };
-console.log(hasExamplesInJava(books[0]));
-console.log(hasExamplesInJava(books[1]));
+// console.log(hasExamplesInJava(books[0]));
+// console.log(hasExamplesInJava(books[1]));
 
-for (let i = 0; i < books.length; i++) {
-  books[i].onlineContent &&
-    console.log(`${books[i].title} provides online content`);
-}
+// for (let i = 0; i < books.length; i++) {
+//   books[i].onlineContent &&
+//     console.log(`${books[i].title} provides online content`);
+// }
+
+// for (let i = 0; i < books.length; i++) {
+//   books[i].onlineContent ??
+//     console.log(`${books[i].title} provides No Data About It's online content`);
+// }
