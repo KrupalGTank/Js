@@ -154,3 +154,11 @@ let {
 // console.log(num);
 //null and undefined are nullish values. everything except that will not be nullish.
 // ?? is nullish operator.
+
+// let rest = {
+//   name: "Lapinoz",
+//   guests: 0,
+//   owner: "Kgt",
+// };
+// rest.owner = rest.owner && "ANonymous";
+// console.log(rest);

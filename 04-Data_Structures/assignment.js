@@ -324,3 +324,8 @@ let hasExamplesInJava = ({ programmingLanguage: l = "Nothing" }) => {
 //   books[i].onlineContent ??
 //     console.log(`${books[i].title} provides No Data About It's online content`);
 // }
+
+// for (let i = 0; i < books.length; i++) {
+//   books[i].edition ||= 1;
+//   books[i].highlighted &&= !(books[i].thirdParty.goodreads.rating < 4.2);
+// }
