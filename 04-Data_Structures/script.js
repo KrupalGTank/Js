@@ -124,19 +124,26 @@ let {
 // console.log(ob1);
 // console.log(obj);
 
-let [e1, , e2, ...others] = [...restaurant.starterMenu, ...restaurant.mainMenu];
-console.log(e1, e2, others);
+// let [e1, , e2, ...others] = [...restaurant.starterMenu, ...restaurant.mainMenu];
+// console.log(e1, e2, others);
 
-let { sat, ...weekdays } = work_hours;
-console.log(sat, weekdays);
+// let { sat, ...weekdays } = work_hours;
+// console.log(sat, weekdays);
 
-let add = function (...args) {
-  let sum = 0;
-  for (let i = 0; i < args.length; i++) {
-    sum += args[i];
-  }
-  return sum;
-};
+// let add = function (...args) {
+//   let sum = 0;
+//   for (let i = 0; i < args.length; i++) {
+//     sum += args[i];
+//   }
+//   return sum;
+// };
 
-console.log(add());
-console.log(add(1, 2, 3, 4, 5));
+// console.log(add());
+// console.log(add(1, 2, 3, 4, 5));
+
+//short circuiting && and || operators.
+// console.log("" || undefined || null || "hello" || false);
+// console.log("" || undefined || null || NaN);
+
+// console.log("a" && "b" && 10);
+// console.log(null && NaN && "a" && "b" && 10);

@@ -290,21 +290,32 @@ let [five, first, three = 0] = ratingStars;
 //   console.log(str.charAt(c));
 // }
 
-let bookAuthors = [...books[0].author, ...secondbook.author];
-console.log(bookAuthors);
+// let bookAuthors = [...books[0].author, ...secondbook.author];
+// console.log(bookAuthors);
 
-let spellword = function (n) {
-  console.log(...n);
+// let spellword = function (n) {
+//   console.log(...n);
+// };
+// spellword("javascript");
+
+// let [mainword, ...rest] = books[0].keywords;
+// console.log(mainword, rest);
+
+// let { publisher: bookpublisher, ...restofbook } = books[1];
+// console.log(bookpublisher, restofbook);
+
+// let printbooks = function (title, ...authors) {
+//   console.log(title, authors);
+// };
+// printbooks("Algorithms", "Robert Sedgewick", "Kevin Wayne");
+
+let hasExamplesInJava = ({ programmingLanguage: l = "Nothing" }) => {
+  return l === "Java" || "No Data Available";
 };
-spellword("javascript");
+console.log(hasExamplesInJava(books[0]));
+console.log(hasExamplesInJava(books[1]));
 
-let [mainword, ...rest] = books[0].keywords;
-console.log(mainword, rest);
-
-let { publisher: bookpublisher, ...restofbook } = books[1];
-console.log(bookpublisher, restofbook);
-
-let printbooks = function (title, ...authors) {
-  console.log(title, authors);
-};
-printbooks("Algorithms", "Robert Sedgewick", "Kevin Wayne");
+for (let i = 0; i < books.length; i++) {
+  books[i].onlineContent &&
+    console.log(`${books[i].title} provides online content`);
+}
