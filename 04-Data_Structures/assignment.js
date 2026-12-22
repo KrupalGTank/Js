@@ -289,3 +289,11 @@ let [five, first, three = 0] = ratingStars;
 // for (let c in str) {
 //   console.log(str.charAt(c));
 // }
+
+let bookAuthors = [...books[0].author, ...secondbook.author];
+console.log(bookAuthors);
+
+let spellword = function (n) {
+  console.log(...n);
+};
+spellword("javascript");

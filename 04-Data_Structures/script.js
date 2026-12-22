@@ -123,3 +123,20 @@ let {
 // ob1.marks[0] = 100;
 // console.log(ob1);
 // console.log(obj);
+
+let [e1, , e2, ...others] = [...restaurant.starterMenu, ...restaurant.mainMenu];
+console.log(e1, e2, others);
+
+let { sat, ...weekdays } = work_hours;
+console.log(sat, weekdays);
+
+let add = function (...args) {
+  let sum = 0;
+  for (let i = 0; i < args.length; i++) {
+    sum += args[i];
+  }
+  return sum;
+};
+
+console.log(add());
+console.log(add(1, 2, 3, 4, 5));
