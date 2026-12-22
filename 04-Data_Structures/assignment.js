@@ -329,3 +329,21 @@ let hasExamplesInJava = ({ programmingLanguage: l = "Nothing" }) => {
 //   books[i].edition ||= 1;
 //   books[i].highlighted &&= !(books[i].thirdParty.goodreads.rating < 4.2);
 // }
+let ps = 0;
+for (let x of books) {
+  ps += x.pages;
+}
+console.log(ps);
+
+let allAuthors = [];
+for (let a of books) {
+  if (typeof a.author === "string") {
+    allAuthors.push(a.author);
+  } else {
+    allAuthors = [...allAuthors, ...a.author];
+  }
+}
+// console.log(allAuthors);
+for (let [i, a] of allAuthors.entries()) {
+  console.log(`${i}. ${a}`);
+}

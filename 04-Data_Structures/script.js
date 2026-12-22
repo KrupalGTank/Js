@@ -208,25 +208,36 @@ const game = {
 // const [player1, player2] = p;
 // console.log(player1, player2);
 //or
-const [player1, player2] = game.players;
-console.log(player1, player2);
+// const [player1, player2] = game.players;
+// console.log(player1, player2);
 
-const [gk, ...otherplayers] = player1;
-const allplayers = [...player1, ...player2];
-const player1final = [...player1, "p1", "p2", "p3"];
+// const [gk, ...otherplayers] = player1;
+// const allplayers = [...player1, ...player2];
+// const player1final = [...player1, "p1", "p2", "p3"];
 
-const {
-  odds: { team1, x: draw, team2 },
-} = game;
+// const {
+//   odds: { team1, x: draw, team2 },
+// } = game;
 
-console.log(team1, draw, team2);
+// console.log(team1, draw, team2);
 
-const printGoal = function (...players) {
-  console.log(`${players.length} goals were scored.`);
-};
+// const printGoal = function (...players) {
+//   console.log(`${players.length} goals were scored.`);
+// };
 
-printGoal("p1", "p2", "p3", "p4");
-printGoal(...game.scored);
+// printGoal("p1", "p2", "p3", "p4");
+// printGoal(...game.scored);
 
-team1 < team2 && console.log("team1 is more likely to win");
-team1 > team2 && console.log("team2 is more likely to win");
+// team1 < team2 && console.log("team1 is more likely to win");
+// team1 > team2 && console.log("team2 is more likely to win");
+
+//for of loop
+// const m = [...restaurant.starterMenu, ...restaurant.mainMenu];
+// // console.log(m);
+// for (x of m) {
+//   console.log(x);
+// }
+// // console.log(...m.entries());
+// for (let [index, x] of m.entries()) {
+//   console.log(`at index ${index} : element ${x}`);
+// }
