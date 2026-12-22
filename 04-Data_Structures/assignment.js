@@ -360,4 +360,19 @@ const newbook = {
   [bookData[2][0]]: bookData[2][1],
   pages,
 };
-console.log(newbook);
+// console.log(newbook);
+
+// console.log(newbook.hours?.open?.time);
+// console.log(restaurant.hours?.mon?.open);
+
+// let days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+// for (let x of days) {
+//   const open = restaurant.hours?.[x]?.open ?? "No";
+//   console.log(`on ${x}, restaurant opens at ${open}.`);
+// }
+
+function getFirstKeyword(obj) {
+  return obj.keywords?.[0];
+}
+
+console.log(getFirstKeyword(newbook));
