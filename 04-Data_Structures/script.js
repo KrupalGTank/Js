@@ -262,12 +262,84 @@ const game = {
 // };
 // console.log(obj, obj2);
 
-for (const day of Object.keys(hours)) {
-  console.log(day);
-}
+// for (const day of Object.keys(hours)) {
+//   console.log(day);
+// }
 
-console.log(Object.keys(restaurant));
-let { hours: h } = restaurant;
-for (const [key, { open, close }] of Object.entries(h)) {
-  console.log(`on ${key}, restaurant opens at ${open} and closes at ${close}.`);
+// console.log(Object.keys(restaurant));
+// let { hours: h } = restaurant;
+// for (const [key, { open, close }] of Object.entries(h)) {
+//   console.log(`on ${key}, restaurant opens at ${open} and closes at ${close}.`);
+// }
+
+// for ([i, e] of game.scored.entries()) {
+//   console.log(`Goal ${i + 1} : ${e}`);
+// }
+
+// let newob = {};
+// let { scored: p } = game;
+// for (let x of game.scored) {
+//   let c = 0;
+//   for (let a of p) {
+//     if (a === x) c++;
+//   }
+//   newob[x] = c;
+// }
+// console.log(newob);
+
+// let s1 = new Set("tank krupal ghanshyambhai");
+// console.log(s1);
+
+// let s2 = [...s1];
+// console.log(s2);
+
+// let m1 = new Map([
+//   ["key", "value"],
+//   [1, "kgt"],
+//   [2, "gst"],
+// ]);
+// console.log(m1);
+
+// for (let [k, v] of m1) {
+//   console.log(k, v);
+// }
+
+// console.log(...m1.keys());
+// console.log(...m1.values());
+// console.log(...m1);
+
+const gameEvents = new Map([
+  [17, "⚽️ GOAL"],
+  [36, "🔁 Substitution"],
+  [47, "⚽️ GOAL"],
+  [61, "🔁 Substitution"],
+  [64, "🔶 Yellow card"],
+  [69, "🔴 Red card"],
+  [70, "🔁 Substitution"],
+  [72, "🔁 Substitution"],
+  [76, "⚽️ GOAL"],
+  [80, "⚽️ GOAL"],
+  [92, "🔶 Yellow card"],
+]);
+
+// let events = [...new Set(...gameEvents.values())];
+// console.log(events);
+
+let events = [...new Set([...gameEvents.values()])];
+console.log(events);
+
+gameEvents.delete(64);
+
+let avg = [...gameEvents.keys()];
+console.log(avg);
+
+let sum = avg[avg.length - 1] / gameEvents.size;
+console.log(sum);
+
+for (let [min, eve] of gameEvents) {
+  if (min <= 45) {
+    console.log(`[first half] ${min} : ${eve}`);
+  } else {
+    console.log(`[second half] ${min} : ${eve}`);
+  }
 }
