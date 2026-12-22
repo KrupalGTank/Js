@@ -371,8 +371,8 @@ const newbook = {
 //   console.log(`on ${x}, restaurant opens at ${open}.`);
 // }
 
-function getFirstKeyword(obj) {
-  return obj.keywords?.[0];
-}
+// function getFirstKeyword(obj) {
+//   return obj.keywords?.[0];
+// }
 
-console.log(getFirstKeyword(newbook));
+// console.log(getFirstKeyword(newbook));

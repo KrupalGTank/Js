@@ -261,3 +261,13 @@ const game = {
 //   },
 // };
 // console.log(obj, obj2);
+
+for (const day of Object.keys(hours)) {
+  console.log(day);
+}
+
+console.log(Object.keys(restaurant));
+let { hours: h } = restaurant;
+for (const [key, { open, close }] of Object.entries(h)) {
+  console.log(`on ${key}, restaurant opens at ${open} and closes at ${close}.`);
+}
