@@ -140,6 +140,10 @@ let book = flight1.book;
 //   console.log("invoked on the fly");
 // })();
 
+// (() => {
+//   console.log("immediately invoked arrow function");
+// })();
+
 //---------------------------------------------------
 //closures
 let fun1 = function () {
