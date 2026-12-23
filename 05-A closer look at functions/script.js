@@ -61,3 +61,27 @@
 
 // let arrowgreet = (g) => (n) => console.log(`${g} ${n}`);
 // arrowgreet("JSK")("KGT");
+
+const flight1 = {
+  fname: "A23",
+
+  book(n) {
+    console.log(`${n}'s flight is ${this.fname}`);
+    console.log(this);
+  },
+};
+
+const flight2 = {
+  fname: "A32",
+};
+
+let fname = "hello";
+
+flight2.book = flight1.book;
+// flight2.book("gst");
+
+// flight1.book("kgt");
+
+let book = flight1.book;
+// book("kgt");
+book.call(flight1, "kgt");
