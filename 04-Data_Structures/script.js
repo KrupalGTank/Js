@@ -396,3 +396,54 @@ const gameEvents = new Map([
 // console.log(maskNumber("9428747116"));
 // console.log(maskNumber("123"));
 // console.log("krupal".reverse()); -->not work
+
+// document.body.append(document.createElement("textarea"));
+// document.body.append(document.createElement("button"));
+// const t = document.querySelector("textarea").value;
+
+// document.querySelector("button").addEventListener("click", function () {
+//   const t = document.querySelector("textarea").value;
+//   const rows = t.split("\n");
+//   console.log(rows);
+
+//   for (let [i, r] of rows.entries()) {
+//     let n = r.split("_");
+//     let str =
+//       n[0].toLowerCase() + n[1][0].toUpperCase() + n[1].slice(1).toLowerCase();
+//     // console.log(str);
+//     str = str.padEnd(15, " ");
+//     str = str + "😊".repeat(i + 1);
+//     console.log(str);
+//   }
+//   // console.log(t);
+// });
+
+const flights =
+  "_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30";
+
+const sentences = flights.split("+");
+console.log(sentences);
+
+for (let row of sentences) {
+  let s = row.split(";");
+  let first = s[0].split("_");
+  first.reverse();
+  first.pop();
+  first.reverse();
+  // console.log(first);
+
+  let str =
+    first.join(" ") +
+    "from " +
+    s[1].slice(0, 3).toUpperCase() +
+    " to " +
+    s[2].slice(0, 3).toUpperCase() +
+    " (" +
+    s[3].replace(":", "h") +
+    ")";
+  if (str.startsWith("Delayed")) {
+    str = "😊" + str;
+  }
+  str = str.padStart(40, ".");
+  console.log(str);
+}
