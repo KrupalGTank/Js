@@ -96,17 +96,40 @@ let book = flight1.book;
 // let flight1greet = greet.bind(flight1, "kgt");
 // flight1greet("good morning");
 
-flight1.planes = 17;
-flight1.buyplanes = function () {
-  // console.log(this.planes);
-  this.planes++;
-  console.log(this.planes);
-};
+// flight1.planes = 17;
+// flight1.buyplanes = function () {
+//   // console.log(this.planes);
+//   this.planes++;
+//   console.log(this.planes);
+// };
 
-let b1 = flight1.buyplanes;
-let buyflight1 = b1.bind(flight1);
+// let b1 = flight1.buyplanes;
+// let buyflight1 = b1.bind(flight1);
 
-// document.querySelector(".buy").addEventListener("click", flight1.buyplanes);
-document
-  .querySelector(".buy")
-  .addEventListener("click", flight1.buyplanes.bind(flight1));
+// // document.querySelector(".buy").addEventListener("click", flight1.buyplanes);
+// document
+//   .querySelector(".buy")
+//   .addEventListener("click", flight1.buyplanes.bind(flight1));
+
+//----------------------------------------------
+//challenge
+// const poll = {
+//   q: "favourite programming language : ",
+//   o: ["0: Js", "1: Python", "2: Rust", "3: C++"],
+//   answer: [0, 0, 0, 0],
+//   registerAnswer() {
+//     const ans = Number(prompt(`${this.q} : ${this.o.join("\n")}`));
+//     this.answer[ans]++;
+
+//     console.log(this.answer);
+//   },
+//   displayarray() {
+//     console.log(this.answer);
+//   },
+// };
+
+// document
+//   .querySelector(".poll")
+//   .addEventListener("click", poll.registerAnswer.bind(poll));
+
+// poll.displayarray.call({ answer: [1, 2, 3, 4, 5] });
