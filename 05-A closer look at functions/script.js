@@ -133,3 +133,13 @@ let book = flight1.book;
 //   .addEventListener("click", poll.registerAnswer.bind(poll));
 
 // poll.displayarray.call({ answer: [1, 2, 3, 4, 5] });
+
+//-------------------------------------------------------------------
+//immediately invoked function expressions.
+// (function () {
+//   console.log("invoked on the fly");
+// })();
+
+// (() => {
+//   console.log("immediately invoked arrow function");
+// })();
