@@ -204,6 +204,9 @@ const game = {
   },
 };
 
+// console.log(Object.entries(game));
+// for (let [k, v] of Object.entries(game)) console.log(k, v);
+
 // const { players: p } = game;
 // const [player1, player2] = p;
 // console.log(player1, player2);
@@ -325,21 +328,71 @@ const gameEvents = new Map([
 // let events = [...new Set(...gameEvents.values())];
 // console.log(events);
 
-let events = [...new Set([...gameEvents.values()])];
-console.log(events);
+// let events = [...new Set([...gameEvents.values()])];
+// console.log(events);
 
-gameEvents.delete(64);
+// gameEvents.delete(64);
 
-let avg = [...gameEvents.keys()];
-console.log(avg);
+// let avg = [...gameEvents.keys()];
+// console.log(avg);
 
-let sum = avg[avg.length - 1] / gameEvents.size;
-console.log(sum);
+// let sum = avg[avg.length - 1] / gameEvents.size;
+// console.log(sum);
 
-for (let [min, eve] of gameEvents) {
-  if (min <= 45) {
-    console.log(`[first half] ${min} : ${eve}`);
-  } else {
-    console.log(`[second half] ${min} : ${eve}`);
-  }
-}
+// for (let [min, eve] of gameEvents) {
+//   if (min <= 45) {
+//     console.log(`[first half] ${min} : ${eve}`);
+//   } else {
+//     console.log(`[second half] ${min} : ${eve}`);
+//   }
+// }
+
+// let str = "Kgt",
+//   str1 = "Happy diwali happyHappy";
+// for (let ch of str) console.log(ch);
+
+// console.log("kgt"[0]);
+// console.log("kgtk".indexOf("k"));
+// console.log("kgtk".lastIndexOf("k"));
+// console.log(str1.lastIndexOf("happy"));
+
+// let s = "jONaS";
+// console.log(s[0].toUpperCase() + s.slice(1).toLocaleLowerCase());
+
+// let n = "Krupal G TanK";
+// console.log(n.replace("K", "A"));
+// console.log(n.replaceAll("K", "A"));
+// let d = "288,85&";
+// let nd = d.replace("&", "$").replace(",", ".");
+// console.log(nd);
+
+// let str = "hello hi i am krupal hello i is in i hello i";
+// console.log(str.replace(/hello/g, "Good Morning"));
+// console.log(str.startsWith("Hello"));
+
+// let n = prompt("enter name");
+// console.log(n.split(" "));
+// console.log(n.split(" ").join("@"));
+
+// const capitalizeName = function (n) {
+//   let arr = n.split(" ");
+//   for (let i = 0; i < arr.length; i++) {
+//     arr[i] = arr[i][0].toUpperCase() + arr[i].slice(1).toLowerCase();
+//   }
+//   return arr.join(" ");
+// };
+
+// console.log(capitalizeName("tank kRuPal GhanSHYambhai"));
+
+// console.log("krupal".padStart(7, "."));
+// function maskNumber(n) {
+//   let s = n.slice(-4);
+//   console.log(typeof s);
+
+//   // s.padStart(n.length, "*");
+//   s = s.padStart(n.length, "*");
+//   return s;
+// }
+// console.log(maskNumber("9428747116"));
+// console.log(maskNumber("123"));
+// console.log("krupal".reverse()); -->not work
