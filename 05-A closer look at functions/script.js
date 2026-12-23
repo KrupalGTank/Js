@@ -1,0 +1,63 @@
+"use strict";
+// console.log(typeof NaN);
+// console.log(typeof null);
+// console.log(typeof undefined);
+// console.log(null == undefined);
+// console.log(null === undefined);
+
+// const flight = "1234Ab";
+// const obj = {
+//   first: "krupal",
+//   passport: 20202255,
+// };
+
+// const fun = function (flight, obj) {
+//   flight = 1;
+//   obj.first += "Krupal";
+// };
+
+// fun(flight, obj);
+// console.log(flight, obj);
+// console.log(typeof fun);
+
+// const oneword = function (str) {
+//   str = str.replace(/ /g, "").toLowerCase();
+//   return str;
+// };
+// function upperfirstwords(str) {
+//   let [first, ...others] = str.split(" ");
+//   return [first.toUpperCase(), ...others].join(" ");
+// }
+
+// // document.querySelector(".buy").addEventListener("click");
+
+// const transform = function (str, fn) {
+//   console.log(fn.name);
+
+//   return fn(str);
+// };
+
+// console.log(transform("krupal ghanshyambhai tank", upperfirstwords));
+// console.log(transform("tabk krupal ghanshyambhai", oneword));
+
+//----------------------------------
+//functions returning function
+// let greet = function (g) {
+//   return function (name) {
+//     console.log(`${g} ${name}`);
+//   };
+// };
+// let fun = greet("Jay shree krishna");
+// fun("Kgt");
+// greet("hello")("krupal");
+
+// let arrowgreet = (g) => {
+//   return (name) => {
+//     console.log(`${g} ${name}`);
+//   };
+// };
+
+// arrowgreet("hello")("kgt");
+
+// let arrowgreet = (g) => (n) => console.log(`${g} ${n}`);
+// arrowgreet("JSK")("KGT");
