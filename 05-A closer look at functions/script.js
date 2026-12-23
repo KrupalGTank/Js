@@ -146,17 +146,49 @@ let book = flight1.book;
 
 //---------------------------------------------------
 //closures
-let fun1 = function () {
-  let p = 0;
-  return function () {
-    p++;
-    console.log(p);
-    // c++;
-    // console.log(c);
-  };
-  //   var c = 0;
-};
+// let fun1 = function () {
+//   let p = 0;
+//   return function () {
+//     p++;
+//     console.log(p);
+//     // c++;
+//     // console.log(c);
+//   };
+//   //   var c = 0;
+// };
 
-let fun2 = fun1();
-fun2();
-fun2();
+// let fun2 = fun1();
+// fun2();
+// fun2();
+
+// let f1;
+// let f2 = function () {
+//   let a = 10;
+//   f1 = function () {
+//     console.log(a + 10);
+//   };
+// };
+// f2();
+// f1();
+// console.dir(f1);
+
+// let f3 = function () {
+//   let b = 20;
+//   f1 = function () {
+//     console.log(typeof (b + 10));
+//   };
+// };
+
+// f3();
+// f1();
+// console.dir(f1);
+
+// const b1 = function (n1, n2) {
+//   const n3 = 4;
+//   setTimeout(function () {
+//     console.log(`${n1} ${n2} ${n3}`);
+//   }, n2 * 1000);
+//   console.log("line after set timeout");
+// };
+// let n3 = 8;
+// b1(1, 2);
