@@ -192,3 +192,16 @@ let book = flight1.book;
 // };
 // let n3 = 8;
 // b1(1, 2);
+
+// document.body.addEventListener("click", function () {
+//   let header = document.querySelector("h1");
+//   let c = header.style.color;
+//   header.style.color = c == "red" ? "blue" : "red";
+// });
+
+(function () {
+  let h = document.querySelector("h1");
+  document.body.addEventListener("click", function () {
+    h.style.color = h.style.color === "blue" ? "red" : "blue";
+  });
+})();
