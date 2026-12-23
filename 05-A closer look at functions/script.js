@@ -69,6 +69,9 @@ const flight1 = {
     console.log(`${n}'s flight is ${this.fname}`);
     console.log(this);
   },
+  greet(n, g) {
+    console.log(`${g} ${n}`);
+  },
 };
 
 const flight2 = {
@@ -84,4 +87,26 @@ flight2.book = flight1.book;
 
 let book = flight1.book;
 // book("kgt");
-book.call(flight1, "kgt");
+// book.call(flight1, "kgt");
+
+// let flight1book = book.bind(flight1);
+// flight1book("dncndjn");
+
+// let greet = flight1.greet;
+// let flight1greet = greet.bind(flight1, "kgt");
+// flight1greet("good morning");
+
+flight1.planes = 17;
+flight1.buyplanes = function () {
+  // console.log(this.planes);
+  this.planes++;
+  console.log(this.planes);
+};
+
+let b1 = flight1.buyplanes;
+let buyflight1 = b1.bind(flight1);
+
+// document.querySelector(".buy").addEventListener("click", flight1.buyplanes);
+document
+  .querySelector(".buy")
+  .addEventListener("click", flight1.buyplanes.bind(flight1));
