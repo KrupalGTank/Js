@@ -83,3 +83,8 @@ let arr = [1, 2, 3, 4];
 // console.log(arr);
 
 // console.log(arr.join(" - "));
+
+//all below produces same results.
+// console.log(...arr.slice(-1));
+// console.log(arr.at(-1));
+// console.log(arr[arr.length - 1]);
