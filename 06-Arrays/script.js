@@ -120,22 +120,32 @@ const inputClosePin = document.querySelector(".form__input--pin");
 // let s2 = new Set(["agt", "agt", "sgt"]);
 // console.log(s2);
 
+// let arr = [90, 80, 95, 65, 23, 41, 1, 0.1];
+// let arr1 = arr.map(function (x) {
+//   return x * 100;
+// });
+// let arr2 = arr.map((x) => {
+//   return x * 2;
+// });
+// console.log(arr1);
+// console.log(arr2);
+
 //===================================================
 //project code
 
-function displayMoves(m) {
-  containerMovements.innerHTML = "";
-  m.forEach(function (v, i) {
-    let type = v > 0 ? "deposit" : "withdrawal";
-    let html = `
-    <div class="movements__row">
-      <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
-      <div class="movements__value">${v}</div>
-    </div>
-    `;
+// function displayMoves(m) {
+//   containerMovements.innerHTML = "";
+//   m.forEach(function (v, i) {
+//     let type = v > 0 ? "deposit" : "withdrawal";
+//     let html = `
+//     <div class="movements__row">
+//       <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
+//       <div class="movements__value">${v}</div>
+//     </div>
+//     `;
 
-    containerMovements.insertAdjacentHTML("afterbegin", html);
-  });
-}
+//     containerMovements.insertAdjacentHTML("afterbegin", html);
+//   });
+// }
 
-displayMoves(account1.movements);
+// displayMoves(account1.movements);
