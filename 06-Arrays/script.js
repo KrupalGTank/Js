@@ -131,37 +131,55 @@ const inputClosePin = document.querySelector(".form__input--pin");
 // console.log(arr2);
 
 //===================================================
+//filter method
+// let arr = [10, 50, 20, 60, 30, 10, 2, 3, 50, 20, 3, 22, 20];
+// console.log(
+//   arr.filter(function (el) {
+//     return el >= 20;
+//   }),
+// );
+
+//==============================================
+//reduce method
+// let total = arr.reduce(function (acc, curr, ind, a) {
+//   console.log(`at index ${ind} accumalator is : ${acc}`);
+
+//   return acc + curr;
+// }, 0);
+// console.log(total);
+
+//===================================================
 //project code
 
-function displayMoves(m) {
-  containerMovements.innerHTML = "";
-  m.forEach(function (v, i) {
-    let type = v > 0 ? "deposit" : "withdrawal";
-    let html = `
-    <div class="movements__row">
-      <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
-      <div class="movements__value">${v}</div>
-    </div>
-    `;
+// function displayMoves(m) {
+//   containerMovements.innerHTML = "";
+//   m.forEach(function (v, i) {
+//     let type = v > 0 ? "deposit" : "withdrawal";
+//     let html = `
+//     <div class="movements__row">
+//       <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
+//       <div class="movements__value">${v}</div>
+//     </div>
+//     `;
 
-    containerMovements.insertAdjacentHTML("afterbegin", html);
-  });
-}
+//     containerMovements.insertAdjacentHTML("afterbegin", html);
+//   });
+// }
 
-displayMoves(account1.movements);
+// displayMoves(account1.movements);
 
-let user = "Tank Krupal Ghanshyambhai";
-let getUserName = function (accounts) {
-  accounts.forEach(function (acc) {
-    acc.username = acc.owner
-      .toLowerCase()
-      .split(" ")
-      .map(function (name) {
-        return name[0];
-      })
-      .join("");
-  });
-};
+// let user = "Tank Krupal Ghanshyambhai";
+// let getUserName = function (accounts) {
+//   accounts.forEach(function (acc) {
+//     acc.username = acc.owner
+//       .toLowerCase()
+//       .split(" ")
+//       .map(function (name) {
+//         return name[0];
+//       })
+//       .join("");
+//   });
+// };
 
-getUserName(accounts);
-console.log(accounts);
+// getUserName(accounts);
+// console.log(accounts);
