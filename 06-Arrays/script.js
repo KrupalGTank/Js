@@ -88,3 +88,13 @@ let arr = [1, 2, 3, 4];
 // console.log(...arr.slice(-1));
 // console.log(arr.at(-1));
 // console.log(arr[arr.length - 1]);
+
+//-------------------------------------------------
+//foreach method
+// arr.forEach(function (el) {
+//   console.log(el);
+// });
+
+// arr.forEach((el, i, a) => {
+//   console.log(el, i, a);
+// });
