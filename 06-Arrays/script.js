@@ -150,23 +150,32 @@ const inputClosePin = document.querySelector(".form__input--pin");
 
 //=================================================
 //challenge
-let age = [5, 2, 4, 1, 15, 8, 3];
-let humanage = age.map(function (el) {
-  if (el <= 2) return 2 * el;
-  return 16 + el * 4;
-});
-console.log(humanage);
+// let age = [5, 2, 4, 1, 15, 8, 3];
+// let humanage = age.map(function (el) {
+//   if (el <= 2) return 2 * el;
+//   return 16 + el * 4;
+// });
+// console.log(humanage);
 
-let above18dogs = humanage.filter((el) => {
-  return el >= 18;
-});
-console.log(above18dogs);
+// let above18dogs = humanage.filter((el) => {
+//   return el >= 18;
+// });
+// console.log(above18dogs);
 
-let avg = above18dogs.reduce(function (acc, curr, i) {
-  if (i == above18dogs.length - 1) return (acc + curr) / above18dogs.length;
-  return acc + curr;
-});
-console.log(avg);
+// let avg = above18dogs.reduce(function (acc, curr, i) {
+//   if (i == above18dogs.length - 1) return (acc + curr) / above18dogs.length;
+//   return acc + curr;
+// });
+// console.log(avg);
+
+//===================================================
+//chaining methods
+let ans = account1.movements
+  .filter((m) => m > 0)
+  .map((m) => m * 1.1)
+  .reduce((acc, curr) => acc + curr, 0);
+
+console.log(ans);
 
 //===================================================
 //project code
@@ -218,3 +227,30 @@ let max = account1.movements.reduce(function (acc, curr) {
   return curr;
 }, account1.movements[0]);
 console.log(max);
+
+const displaySummary = function (movements) {
+  let inflows = movements
+    .filter((el) => el > 0)
+    .reduce((acc, el) => acc + el, 0);
+  labelSumIn.textContent = inflows;
+
+  let outflows = movements
+    .filter((el) => {
+      return el < 0;
+    })
+    .reduce((acc, curr) => {
+      return acc + curr;
+    }, 0);
+  labelSumOut.textContent = outflows;
+
+  let interest = movements
+    .filter(function (el) {
+      return el > 0;
+    })
+    .reduce(function (acc, curr) {
+      if (curr * 0.012 < 1) return acc;
+      return acc + curr * 0.012;
+    }, 0);
+  labelSumInterest.textContent = interest;
+};
+displaySummary(account1.movements);
