@@ -222,8 +222,6 @@ function displayMoves(m) {
   });
 }
 
-displayMoves(account1.movements);
-
 let user = "Tank Krupal Ghanshyambhai";
 let getUserName = function (accounts) {
   accounts.forEach(function (acc) {
@@ -247,37 +245,63 @@ const printbalance = function (arr) {
   labelBalance.textContent = `${balance} EUR`;
 };
 
-printbalance(account1.movements);
 //maximum value
-let max = account1.movements.reduce(function (acc, curr) {
-  if (acc > curr) return acc;
-  return curr;
-}, account1.movements[0]);
-console.log(max);
+// let max = account1.movements.reduce(function (acc, curr) {
+//   if (acc > curr) return acc;
+//   return curr;
+// }, account1.movements[0]);
+// console.log(max);
 
-const displaySummary = function (movements) {
-  let inflows = movements
+const displaySummary = function (acc) {
+  let inflows = acc.movements
     .filter((el) => el > 0)
     .reduce((acc, el) => acc + el, 0);
   labelSumIn.textContent = inflows;
 
-  let outflows = movements
+  let outflows = acc.movements
     .filter((el) => {
       return el < 0;
     })
-    .reduce((acc, curr) => {
-      return acc + curr;
+    .reduce((accu, curr) => {
+      return accu + curr;
     }, 0);
   labelSumOut.textContent = outflows;
 
-  let interest = movements
+  let interest = acc.movements
     .filter(function (el) {
       return el > 0;
     })
-    .reduce(function (acc, curr) {
-      if (curr * 0.012 < 1) return acc;
-      return acc + curr * 0.012;
+    .reduce(function (accu, curr) {
+      if (curr * (acc.interestRate / 100) < 1) return accu;
+      return accu + curr * (acc.interestRate / 100);
     }, 0);
   labelSumInterest.textContent = interest;
 };
-displaySummary(account1.movements);
+
+//login event listener
+let currentAccount;
+btnLogin.addEventListener("click", function (e) {
+  e.preventDefault();
+  currentAccount = accounts.find((ob) => {
+    return ob.username === inputLoginUsername.value;
+  });
+  if (currentAccount?.pin === Number(inputLoginPin.value)) {
+    console.log(currentAccount);
+    //display ui and message
+    labelWelcome.textContent = "welcome";
+    containerApp.style.opacity = 100;
+
+    //display movements
+    displayMoves(currentAccount.movements);
+
+    //display balance
+    printbalance(currentAccount.movements);
+
+    //display summary
+    displaySummary(currentAccount);
+
+    //clear input fields
+    inputLoginUsername.value = "";
+    inputLoginPin.value = "";
+  }
+});
