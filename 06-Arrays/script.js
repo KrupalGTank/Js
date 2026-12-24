@@ -150,23 +150,36 @@ const inputClosePin = document.querySelector(".form__input--pin");
 
 //=================================================
 //challenge
-// let age = [5, 2, 4, 1, 15, 8, 3];
-// let humanage = age.map(function (el) {
-//   if (el <= 2) return 2 * el;
-//   return 16 + el * 4;
-// });
+let age = [5, 2, 4, 1, 15, 8, 3];
+let avgage = age
+  .map((el) => {
+    if (el <= 2) return el * 2;
+    return 16 + el * 4;
+  })
+  .filter((el) => {
+    return el >= 18;
+  })
+  .reduce((acc, curr, i, arr) => {
+    return acc + curr / arr.length;
+  }, 0);
+console.log(avgage);
+
+let humanage = age.map(function (el) {
+  if (el <= 2) return 2 * el;
+  return 16 + el * 4;
+});
 // console.log(humanage);
 
-// let above18dogs = humanage.filter((el) => {
-//   return el >= 18;
-// });
+let above18dogs = humanage.filter((el) => {
+  return el >= 18;
+});
 // console.log(above18dogs);
 
-// let avg = above18dogs.reduce(function (acc, curr, i) {
-//   if (i == above18dogs.length - 1) return (acc + curr) / above18dogs.length;
-//   return acc + curr;
-// });
-// console.log(avg);
+let avg = above18dogs.reduce(function (acc, curr, i) {
+  if (i == above18dogs.length - 1) return (acc + curr) / above18dogs.length;
+  return acc + curr;
+});
+console.log(avg);
 
 //===================================================
 //chaining methods
