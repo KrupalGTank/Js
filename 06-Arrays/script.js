@@ -330,3 +330,21 @@ btnTransfer.addEventListener("click", function (e) {
     inputTransferTo.value = "";
   }
 });
+
+//close account feature
+btnClose.addEventListener("click", function (e) {
+  e.preventDefault();
+  let user = inputCloseUsername.value;
+  let n = Number(inputClosePin.value);
+  if (currentAccount.username === user && currentAccount.pin === n) {
+    let i = accounts.findIndex(function (el) {
+      return el.username === user;
+    });
+    // accounts = [...accounts.slice(0, i), ...accounts.slice(i + 1)];
+    accounts.splice(i, 1);
+    containerApp.style.opacity = 0;
+    currentAccount = null;
+    console.log(accounts);
+  }
+  inputCloseUsername.value = inputClosePin.value = "";
+});
