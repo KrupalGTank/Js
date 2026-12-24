@@ -238,11 +238,12 @@ let getUserName = function (accounts) {
 getUserName(accounts);
 console.log(accounts);
 
-const printbalance = function (arr) {
-  const balance = arr.reduce(function (acc, curr) {
-    return acc + curr;
+const printbalance = function (acc) {
+  acc.balance = acc.movements.reduce(function (accu, curr) {
+    return accu + curr;
   }, 0);
-  labelBalance.textContent = `${balance} EUR`;
+
+  labelBalance.textContent = `${acc.balance} EUR`;
 };
 
 //maximum value
@@ -291,17 +292,41 @@ btnLogin.addEventListener("click", function (e) {
     labelWelcome.textContent = "welcome";
     containerApp.style.opacity = 100;
 
-    //display movements
-    displayMoves(currentAccount.movements);
-
-    //display balance
-    printbalance(currentAccount.movements);
-
-    //display summary
-    displaySummary(currentAccount);
+    updateUi(currentAccount);
 
     //clear input fields
     inputLoginUsername.value = "";
     inputLoginPin.value = "";
+  }
+});
+
+function updateUi(currentAccount) {
+  //display movements
+  displayMoves(currentAccount.movements);
+
+  //display balance
+  printbalance(currentAccount);
+
+  //display summary
+  displaySummary(currentAccount);
+}
+
+btnTransfer.addEventListener("click", function (e) {
+  e.preventDefault();
+  let amount = Number(inputTransferAmount.value);
+  let receiver = accounts.find((acc) => acc.username === inputTransferTo.value);
+  if (
+    receiver &&
+    amount > 0 &&
+    currentAccount.balance >= amount &&
+    receiver.username !== currentAccount.username
+  ) {
+    receiver.movements.push(amount);
+    currentAccount.movements.push(-1 * amount);
+    console.log("valid");
+    updateUi(currentAccount);
+
+    inputTransferAmount.value = "";
+    inputTransferTo.value = "";
   }
 });
