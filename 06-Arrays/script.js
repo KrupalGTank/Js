@@ -151,35 +151,50 @@ const inputClosePin = document.querySelector(".form__input--pin");
 //===================================================
 //project code
 
-// function displayMoves(m) {
-//   containerMovements.innerHTML = "";
-//   m.forEach(function (v, i) {
-//     let type = v > 0 ? "deposit" : "withdrawal";
-//     let html = `
-//     <div class="movements__row">
-//       <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
-//       <div class="movements__value">${v}</div>
-//     </div>
-//     `;
+function displayMoves(m) {
+  containerMovements.innerHTML = "";
+  m.forEach(function (v, i) {
+    let type = v > 0 ? "deposit" : "withdrawal";
+    let html = `
+    <div class="movements__row">
+      <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
+      <div class="movements__value">${v}</div>
+    </div>
+    `;
 
-//     containerMovements.insertAdjacentHTML("afterbegin", html);
-//   });
-// }
+    containerMovements.insertAdjacentHTML("afterbegin", html);
+  });
+}
 
-// displayMoves(account1.movements);
+displayMoves(account1.movements);
 
-// let user = "Tank Krupal Ghanshyambhai";
-// let getUserName = function (accounts) {
-//   accounts.forEach(function (acc) {
-//     acc.username = acc.owner
-//       .toLowerCase()
-//       .split(" ")
-//       .map(function (name) {
-//         return name[0];
-//       })
-//       .join("");
-//   });
-// };
+let user = "Tank Krupal Ghanshyambhai";
+let getUserName = function (accounts) {
+  accounts.forEach(function (acc) {
+    acc.username = acc.owner
+      .toLowerCase()
+      .split(" ")
+      .map(function (name) {
+        return name[0];
+      })
+      .join("");
+  });
+};
 
-// getUserName(accounts);
-// console.log(accounts);
+getUserName(accounts);
+console.log(accounts);
+
+const printbalance = function (arr) {
+  const balance = arr.reduce(function (acc, curr) {
+    return acc + curr;
+  }, 0);
+  labelBalance.textContent = `${balance} EUR`;
+};
+
+printbalance(account1.movements);
+//maximum value
+let max = account1.movements.reduce(function (acc, curr) {
+  if (acc > curr) return acc;
+  return curr;
+}, account1.movements[0]);
+console.log(max);
