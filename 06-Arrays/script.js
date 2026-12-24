@@ -98,3 +98,24 @@ let arr = [1, 2, 3, 4];
 // arr.forEach((el, i, a) => {
 //   console.log(el, i, a);
 // });
+
+//====================================================
+//for each method on maps and Sets
+
+// let m1 = new Map([
+//   ["kgt", "krupal ghanshyambhai tank"],
+//   ["sgt", "shivam ghanshyambhai tank"],
+//   ["agt", "adhya gopalbhai tank"],
+// ]);
+
+// m1.forEach((v, k, m) => {
+//   console.log(v, k);
+// });
+
+// let s1 = new Set([...m1.keys()]);
+// console.log(s1);
+// s1.forEach((v, _, s) => {
+//   console.log(v);
+// });
+// let s2 = new Set(["agt", "agt", "sgt"]);
+// console.log(s2);
