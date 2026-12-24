@@ -162,7 +162,7 @@ let avgage = age
   .reduce((acc, curr, i, arr) => {
     return acc + curr / arr.length;
   }, 0);
-console.log(avgage);
+// console.log(avgage);
 
 let humanage = age.map(function (el) {
   if (el <= 2) return 2 * el;
@@ -179,7 +179,7 @@ let avg = above18dogs.reduce(function (acc, curr, i) {
   if (i == above18dogs.length - 1) return (acc + curr) / above18dogs.length;
   return acc + curr;
 });
-console.log(avg);
+// console.log(avg);
 
 //===================================================
 //chaining methods
@@ -188,7 +188,21 @@ let ans = account1.movements
   .map((m) => m * 1.1)
   .reduce((acc, curr) => acc + curr, 0);
 
-console.log(ans);
+// console.log(ans);
+
+//==============================================
+//find method
+// let obj = accounts.find((obj) => {
+//   return obj.owner === "Jessica Davis";
+// });
+// console.log(obj);
+
+// for (let obj of accounts) {
+//   if (obj.owner === "Jessica Davis") {
+//     console.log(obj);
+//     break;
+//   }
+// }
 
 //===================================================
 //project code
